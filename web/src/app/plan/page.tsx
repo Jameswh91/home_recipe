@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { loadWeek } from "@/lib/plan";
 import { addDays, formatDay, isIsoDate, mondayOf, todayIso } from "@/lib/week";
+import { PageHeader } from "../page-header";
 import { WeekGrid } from "./week-grid";
 
 // Always read the live plan; it changes whenever Claude saves one.
@@ -23,12 +24,14 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
 
   return (
     <main className="wide">
-      <h1>Week of {formatDay(monday)}</h1>
+      <PageHeader eyebrow="Meal plan" title={<>Week of <em>{formatDay(monday)}</em></>} />
       <nav className="weeknav" aria-label="Week">
-        <Link href={`/plan?week=${addDays(monday, -7)}`}>← Previous</Link>
-        <Link href="/plan">This week</Link>
-        <Link href={`/shopping?week=${monday}`}>Shopping list</Link>
-        <Link href={`/plan?week=${addDays(monday, 7)}`}>Next →</Link>
+        <div className="seg">
+          <Link href={`/plan?week=${addDays(monday, -7)}`}>← Previous</Link>
+          <Link href="/plan">This week</Link>
+          <Link href={`/plan?week=${addDays(monday, 7)}`}>Next →</Link>
+        </div>
+        <Link className="ghost" href={`/shopping?week=${monday}`}>Shopping list →</Link>
       </nav>
       {error && <p className="error">{error}</p>}
       {plan && planned === 0 && (

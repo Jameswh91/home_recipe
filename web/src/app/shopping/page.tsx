@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { loadShoppingList } from "@/lib/shopping-load";
 import { addDays, formatDay, isIsoDate, mondayOf, todayIso } from "@/lib/week";
+import { PageHeader } from "../page-header";
 import { Checklist } from "./checklist";
 
 // Always read the live plan; it changes whenever Claude saves one.
@@ -20,11 +21,13 @@ export default async function ShoppingPage({ searchParams }: { searchParams: Pro
 
   return (
     <main>
-      <h1>Shopping, week of {formatDay(monday)}</h1>
+      <PageHeader eyebrow="Shopping list" title={<>Week of <em>{formatDay(monday)}</em></>} />
       <nav className="weeknav" aria-label="Week">
-        <Link href={`/shopping?week=${addDays(monday, -7)}`}>← Previous</Link>
-        <Link href={`/plan?week=${monday}`}>View plan</Link>
-        <Link href={`/shopping?week=${addDays(monday, 7)}`}>Next →</Link>
+        <div className="seg">
+          <Link href={`/shopping?week=${addDays(monday, -7)}`}>← Previous</Link>
+          <Link href={`/shopping?week=${addDays(monday, 7)}`}>Next →</Link>
+        </div>
+        <Link className="ghost" href={`/plan?week=${monday}`}>View plan →</Link>
       </nav>
       {error && <p className="error">{error}</p>}
       {aisles && aisles.length === 0 && (
