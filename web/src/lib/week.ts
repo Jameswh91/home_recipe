@@ -26,3 +26,12 @@ export const formatDay = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(
     new Date(`${iso}T00:00:00Z`),
   );
+
+/** "Mon" and "20 Dec", for layouts that style the two halves separately. */
+export function formatDayParts(iso: string): { weekday: string; date: string } {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return {
+    weekday: new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" }).format(d),
+    date: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(d),
+  };
+}

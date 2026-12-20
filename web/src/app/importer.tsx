@@ -149,7 +149,7 @@ export function Importer() {
 
   if (step === "saved") {
     return (
-      <section className="card">
+      <section className="card saved">
         <p className="ok">Saved “{savedName}”.</p>
         <button onClick={reset}>Import another</button>
       </section>
@@ -158,7 +158,14 @@ export function Importer() {
 
   if (!form || !data) {
     return (
-      <section className="card">
+      <section className="card dropzone">
+        <span className="glyph" aria-hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2a1 1 0 0 0 .9-.55l.4-.9A1 1 0 0 1 10 4h4a1 1 0 0 1 .9.55l.4.9a1 1 0 0 0 .9.55h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" />
+            <circle cx="12" cy="12.5" r="3.2" />
+          </svg>
+        </span>
+        <h2>Start with a page</h2>
         <p className="muted">Take or choose a photo of one cookbook page. Make sure the whole page is in frame.</p>
         <input ref={fileInput} type="file" accept="image/*" hidden onChange={(e) => onPick(e.target.files?.[0])} />
         <button disabled={step === "extracting"} onClick={() => fileInput.current?.click()}>
@@ -185,8 +192,10 @@ export function Importer() {
     <div className="review">
       <section className="card summary">
         {preview && <img src={preview} alt="Uploaded cookbook page" />}
+        <div className={`ring ${scored.band}`} style={{ "--p": Math.round(scored.overall * 100) } as React.CSSProperties} role="img" aria-label={`${Math.round(scored.overall * 100)}% overall confidence`}>
+          <span>{Math.round(scored.overall * 100)}<small>%</small></span>
+        </div>
         <div>
-          <p className={`score ${scored.band}`}>{Math.round(scored.overall * 100)}% overall</p>
           <p className="muted">Model confidence, capped by sanity checks. Check anything highlighted before saving.</p>
           {data.extraction.warnings.map((w) => <p key={w} className="warn">{w}</p>)}
         </div>

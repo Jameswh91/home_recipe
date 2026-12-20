@@ -36,22 +36,34 @@ export function Checklist({ week, aisles }: { week: string; aisles: ShoppingAisl
   const all = aisles.flatMap((a) => a.items);
   const left = all.filter((i) => !ticked.has(i.key)).length;
 
+  const done = all.length - left;
   return (
     <>
-      <p className="muted" aria-live="polite">
-        {left === 0 ? "All done." : `${left} of ${all.length} left`}
-        {ticked.size > 0 && (
-          <>
-            {" · "}
+      <section className="card progress" data-done={all.length > 0 && left === 0 ? "" : undefined}>
+        <div className="progress-top" aria-live="polite">
+          {left === 0 ? (
+            <strong>All done</strong>
+          ) : (
+            <span>
+              <strong>{left}</strong> of {all.length} left
+            </span>
+          )}
+          {ticked.size > 0 && (
             <button type="button" className="link" onClick={() => save(new Set())}>
               Clear ticks
             </button>
-          </>
-        )}
-      </p>
+          )}
+        </div>
+        <div className="bar" role="progressbar" aria-label="Shopping progress" aria-valuemin={0} aria-valuemax={all.length} aria-valuenow={done}>
+          <span style={{ width: `${all.length ? (done / all.length) * 100 : 0}%` }} />
+        </div>
+      </section>
       {aisles.map(({ aisle, items }) => (
         <section key={aisle} className="card aisle">
-          <h2>{aisle}</h2>
+          <h2>
+            {aisle}
+            <span className="count">{items.length}</span>
+          </h2>
           <ul>
             {items.map((item) => {
               const qty = formatQuantity(item);
